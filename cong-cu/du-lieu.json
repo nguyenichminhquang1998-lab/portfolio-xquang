@@ -1,0 +1,734 @@
+{
+  "dich_vu": {
+    "quay-tvc-hai-phong": {
+      "h1": "Quay TVC Hải Phòng",
+      "tieu_de": "Quay TVC, phim doanh nghiệp tại Hải Phòng — XQuang",
+      "mo_ta": "XQuang quay TVC và phim doanh nghiệp tại Hải Phòng cùng Denoise Production House. Xem các TVC đã làm, thời gian, cách đặt cọc và số vòng sửa.",
+      "mo_dau": "XQuang quay TVC và phim doanh nghiệp tại Hải Phòng, cùng ekip nòng cốt 4 người của Denoise Production House. Các phim dưới đây quay cho nhà máy, thép, thủy sản và cảng.",
+      "du_an": [
+        "orpc",
+        "thep-nhat-tien",
+        "thuy-san-anh-minh",
+        "cang-tan-vu"
+      ],
+      "hoi": [
+        [
+          "Quay một TVC mất bao lâu?",
+          "Tùy brief. TVC ORPC xong trong 4 ngày, từ lúc book đến lúc giao phim. TVC Thép Nhật Tiến có khoảng 2 tuần chuẩn bị, 1 ngày quay và 2 tuần hậu kỳ."
+        ],
+        [
+          "Có quay flycam không?",
+          "Có. XQuang tự quay flycam ở TVC ORPC, TVC Thép Nhật Tiến và phim Cảng Tân Vũ."
+        ]
+      ]
+    },
+    "quay-mv-hai-phong": {
+      "h1": "Quay MV Hải Phòng",
+      "tieu_de": "Quay MV ca nhạc tại Hải Phòng — XQuang",
+      "mo_ta": "XQuang đạo diễn, quay và dựng MV cho nghệ sĩ tại Hải Phòng cùng Denoise Production House. Xem 7 MV đã làm và cách bắt đầu một dự án.",
+      "mo_dau": "XQuang làm MV cho nghệ sĩ ở nhiều vai trò: đạo diễn, quay phim, dựng và chỉnh màu. Vai trò của XQuang được ghi rõ dưới từng MV.",
+      "du_an": [
+        "pullupinmymind",
+        "con-cho-la-con-nho",
+        "hen-em-o-le-duong",
+        "tet-ve-hai-phong",
+        "to-vuong",
+        "hon-len-tai",
+        "24-7"
+      ],
+      "hoi": [
+        [
+          "Làm một MV mất bao lâu?",
+          "Tùy ý tưởng. Pullupinmymind mất một tháng từ ý tưởng đến phát hành, trong đó quay một buổi tối, dựng và chỉnh màu khoảng 3 ngày. Hẹn Em Ở Lễ Đường có 3 ngày quay."
+        ],
+        [
+          "Chưa có kịch bản thì có làm được không?",
+          "Được. Với Pullupinmymind, XQuang làm từ khâu phát triển ý tưởng."
+        ]
+      ]
+    },
+    "quay-su-kien-hai-phong": {
+      "h1": "Quay sự kiện Hải Phòng",
+      "tieu_de": "Quay phim sự kiện tại Hải Phòng — XQuang",
+      "mo_ta": "XQuang quay phim sự kiện tại Hải Phòng và Hạ Long: ra mắt xe, đêm nhạc, lễ hội, hội nghị. Xem các sự kiện đã quay.",
+      "mo_dau": "XQuang quay sự kiện tại Hải Phòng và Hạ Long, từ trưng bày xe Geely ở Aeon Mall đến đêm nhạc, lễ hội bia và ngày hội của công ty bảo hiểm.",
+      "du_an": [
+        "geely",
+        "pre-party",
+        "osoko",
+        "mot-dem",
+        "mdrt"
+      ],
+      "hoi": []
+    },
+    "quay-phim-cuoi-hai-phong": {
+      "h1": "Quay phim cưới Hải Phòng",
+      "tieu_de": "Quay phim cưới, ăn hỏi tại Hải Phòng — XQuang",
+      "mo_ta": "XQuang và Denoise Production House quay, dựng phim ăn hỏi và tiệc cưới tại Hải Phòng, có nhận chụp ảnh cưới. Xem các đám cưới đã quay.",
+      "mo_dau": "XQuang và Denoise Production House quay và dựng phim ăn hỏi, tiệc cưới tại Hải Phòng. Dưới đây là phim của các cặp đôi đã quay.",
+      "du_an": [
+        "tiec-thu-trang",
+        "hoi-thu-trang",
+        "hoi-hai-binh",
+        "hoi-phuong-thao",
+        "tiec-quoc-tai",
+        "tram-anh"
+      ],
+      "hoi": [
+        [
+          "Có chụp ảnh cưới kèm không?",
+          "Có. Vũ Khánh phụ trách chụp và chỉnh ảnh. Ảnh đã chỉnh thường trả sau 5–7 ngày kể từ buổi chụp."
+        ],
+        [
+          "Giá phim cưới tính thế nào?",
+          "Tùy buổi lễ. Giá thay đổi khi thêm chụp ảnh, thêm người quay, thêm máy, flycam, thêm video hoặc cần giao gấp."
+        ]
+      ]
+    }
+  },
+  "hoi_chung": [
+    [
+      "Giá bao nhiêu?",
+      "XQuang báo giá theo từng dự án. Bạn gửi brief, ngân sách dự kiến, ảnh hoặc video tham khảo, ngày quay, hạn bàn giao và nơi sử dụng phim. Nếu đã có ngân sách, ekip lên phương án theo ngân sách đó."
+    ],
+    [
+      "Đặt cọc thế nào?",
+      "Cọc 50% sau khi thống nhất báo giá và hợp đồng, rồi mới xác nhận dự án."
+    ],
+    [
+      "Bao lâu thì có phim?",
+      "Sau buổi gặp khoảng 2–3 ngày có moodboard và storyboard. Từ lúc cọc đến ngày quay thường 1–2 ngày, dự án phức tạp 3–4 ngày. Bản dựng đầu có sau 7–10 ngày. Ngày giao được chốt cùng kế hoạch sản xuất."
+    ],
+    [
+      "Cần gấp có làm được không?",
+      "Có, kèm phụ phí làm gấp. Hai bên chốt hạn giao theo từng dự án."
+    ],
+    [
+      "Được sửa mấy lần?",
+      "Tối đa 2 vòng sửa hậu kỳ. Từ lần thứ 3 có tính phí."
+    ],
+    [
+      "Có nhận quay ngoài Hải Phòng không?",
+      "Có. Ekip nhận việc ở Cát Bà, Quảng Ninh, Hà Nội và các tỉnh lân cận. Dự án xa có thêm phí đi lại."
+    ],
+    [
+      "File được lưu bao lâu?",
+      "File của khách được lưu trên Google Drive 6 tháng."
+    ],
+    [
+      "Bắt đầu từ đâu?",
+      "Nhắn Zalo hoặc gọi 0326 826 513, nói bạn cần quay gì, dùng ở đâu và khi nào cần. XQuang trả lời trong 1 ngày làm việc."
+    ]
+  ],
+  "du_an": {
+    "orpc": {
+      "ten": "ORPC",
+      "loai": "TVC",
+      "nam": 2026,
+      "youtube": "S1VTem1-NZw",
+      "anh": "assets/images/work-orpc.webp",
+      "vai_tro": "XQuang: đạo diễn, quay phim, flycam",
+      "ngay_dang": "2026-09-24T04:14:08-07:00",
+      "giay": 136,
+      "tom_tat": "TVC quay tại nhà máy ván nước, SUP và kayak của ORPC ở DEEP C, Hải Phòng. Từ lúc book đến lúc giao phim chỉ có 4 ngày.",
+      "credit": [
+        [
+          "Đạo diễn",
+          "XQuang"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Flycam",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "Phong"
+        ],
+        [
+          "Đầu mối dự án",
+          "Vinh Vui Vẻ"
+        ],
+        [
+          "Ekip",
+          "4 người"
+        ],
+        [
+          "Địa điểm",
+          "DEEP C, Hải Phòng"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Khách cần gì",
+          "Nhà máy của ORPC tại DEEP C vừa xây xong, cần một phim để gửi đối tác. Đây là doanh nghiệp Trung Quốc sản xuất ván dùng trên nước, SUP, kayak và đồ thể thao nước."
+        ],
+        [
+          "Điểm khó",
+          "Dự án gấp. Chỉ có 4 ngày từ khi nhận dự án đến lúc bàn giao."
+        ],
+        [
+          "Cách làm",
+          "Ekip 4 người quay tại nhà máy. XQuang đạo diễn, quay mặt đất và flycam, Phong dựng trong cùng 4 ngày đó."
+        ],
+        [
+          "Kết quả",
+          "Bàn giao đúng hạn. Khách duyệt rất nhanh và khen hình ảnh đẹp."
+        ]
+      ]
+    },
+    "thep-nhat-tien": {
+      "ten": "Thép Nhật Tiến",
+      "loai": "TVC",
+      "nam": 2025,
+      "youtube": "3Lm8Pd5JWVA",
+      "anh": "assets/images/work-thep-nhat-tien.webp",
+      "vai_tro": "XQuang: kịch bản, đạo diễn, quay phim, flycam, dựng, chỉnh màu",
+      "ngay_dang": "2026-09-24T04:16:36-07:00",
+      "giay": 89,
+      "tom_tat": "TVC giới thiệu năng lực của Thép Nhật Tiến tại Hải Phòng. XQuang viết kịch bản, đạo diễn, quay phim, quay flycam, dựng và chỉnh màu.",
+      "credit": [
+        [
+          "Kịch bản",
+          "XQuang"
+        ],
+        [
+          "Đạo diễn",
+          "XQuang"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Flycam",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Chỉnh màu",
+          "XQuang"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Khách cần gì",
+          "Một TVC giới thiệu năng lực doanh nghiệp tới khách hàng của Thép Nhật Tiến."
+        ],
+        [
+          "Ý tưởng hình ảnh",
+          "Cho thấy chất liệu thép qua các cảnh trong nhà máy và cảnh bốc thép lên xe."
+        ],
+        [
+          "Thời gian",
+          "Khoảng 2 tuần từ lúc nhận brief đến ngày quay, 1 ngày quay tại cơ sở của khách, 2 tuần hậu kỳ."
+        ],
+        [
+          "Kết quả",
+          "Khách duyệt bản cuối sau 2 vòng sửa."
+        ]
+      ]
+    },
+    "thuy-san-anh-minh": {
+      "ten": "Thủy sản Anh Minh",
+      "loai": "TVC",
+      "nam": 2023,
+      "youtube": "9Ov6McDhgJ0",
+      "anh": "assets/images/work-thuy-san-anh-minh.webp",
+      "vai_tro": "XQuang: kịch bản, quay phim, dựng phim",
+      "ngay_dang": "2024-01-05T19:35:18-08:00",
+      "giay": 153,
+      "tom_tat": "TVC cho Thủy sản Anh Minh, quay trong 1 ngày tại xưởng chế biến. XQuang viết kịch bản, quay phim và dựng phim.",
+      "credit": [
+        [
+          "Kịch bản",
+          "XQuang"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Ekip hiện trường",
+          "Thêm quay phụ, người bay flycam, hỗ trợ và chụp ảnh"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Khách cần gì",
+          "Một phim để chiếu trong ngày hội công ty và mang theo cùng hồ sơ năng lực khi gặp khách."
+        ],
+        [
+          "Điểm khó",
+          "Cả ekip mặc đồ bảo hộ trong xưởng, và phòng lạnh làm mờ ống kính. Những công đoạn là bí quyết của khách thì không quay."
+        ],
+        [
+          "Thời gian",
+          "Khoảng 1 tuần từ lúc nhận brief đến ngày quay, 1 ngày quay, 7–10 ngày dựng."
+        ]
+      ]
+    },
+    "cang-tan-vu": {
+      "ten": "Cảng Tân Vũ — TEU thứ 1 triệu",
+      "loai": "Phim doanh nghiệp",
+      "nam": 2022,
+      "youtube": "muZZgKAGajQ",
+      "anh": "assets/images/video/cang-tan-vu.webp",
+      "vai_tro": "XQuang: quay phim, flycam, dựng",
+      "ngay_dang": "2024-03-01T00:24:34-08:00",
+      "giay": 201,
+      "tom_tat": "Phim ghi lại cột mốc Cảng Tân Vũ, Hải Phòng đón TEU thứ 1 triệu vào tháng 12/2022. XQuang quay, bay flycam và dựng một mình.",
+      "credit": [
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Flycam",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Địa điểm",
+          "Cảng Tân Vũ, Hải Phòng"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Khách cần gì",
+          "Một phim giới thiệu cột mốc Cảng Tân Vũ đón TEU thứ 1 triệu."
+        ],
+        [
+          "Cách làm",
+          "XQuang quay một mình trong khu vực cảng, cả mặt đất và flycam."
+        ],
+        [
+          "Thời gian",
+          "Quay trong 1 ngày, giao phim khoảng 3 ngày sau."
+        ]
+      ]
+    },
+    "pullupinmymind": {
+      "ten": "Pullupinmymind",
+      "loai": "MV",
+      "nam": 2025,
+      "youtube": "EIOZcO9POg4",
+      "anh": "assets/images/work-pullupinmymind.webp",
+      "vai_tro": "XQuang: producer, đạo diễn, DOP, quay, dựng, chỉnh màu",
+      "ngay_dang": "2026-08-27T19:42:26-07:00",
+      "giay": 178,
+      "tom_tat": "MV của Rollin do XQuang đạo diễn, quay, dựng và chỉnh màu, làm trong một tháng từ ý tưởng đến phát hành.",
+      "credit": [
+        [
+          "Nghệ sĩ",
+          "Rollin"
+        ],
+        [
+          "Producer",
+          "XQuang"
+        ],
+        [
+          "Đạo diễn",
+          "XQuang"
+        ],
+        [
+          "DOP",
+          "XQuang"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Chỉnh màu",
+          "XQuang"
+        ],
+        [
+          "Điều hành sản xuất",
+          "Denoise Production House"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Ý tưởng",
+          "Một chàng trai và một cô gái trong nền tối. Ánh sáng và đường nét cơ thể tạo cảm giác gợi cảm, hai nhân vật được giữ trong khung rộng để tương tác."
+        ],
+        [
+          "Điểm khó",
+          "Tìm studio hợp cho cả vũ đạo và hệ đèn. Ở hậu kỳ, khó nhất là ghép bóng nhân vật nữ bám theo nhân vật nam. Hiệu ứng này được tính trước từ lúc quay: ánh sáng, góc máy, vị trí nhân vật và máy quay."
+        ],
+        [
+          "Cách làm",
+          "Ánh sáng chớp tắt, sắc teal, grain và nhịp cắt nhanh. Quay trong một buổi tối, dựng và chỉnh màu khoảng 3 ngày, tốn công nhất là chỉnh màu da."
+        ],
+        [
+          "Kết quả",
+          "MV hoàn thành trong một tháng từ ý tưởng đến phát hành, đúng kế hoạch và nhận được nhiều phản hồi tích cực."
+        ]
+      ]
+    },
+    "con-cho-la-con-nho": {
+      "ten": "Còn Chờ Là Còn Nhớ",
+      "loai": "MV",
+      "nam": 2025,
+      "youtube": "loGFcXVQLhs",
+      "anh": "assets/images/work-con-cho-la-con-nho.webp",
+      "vai_tro": "XQuang: đồng đạo diễn, quay, dựng",
+      "ngay_dang": "2025-08-08T05:00:06-07:00",
+      "giay": 285,
+      "tom_tat": "MV của Shartnuss và ICY Famou$, quay trong một buổi chiều mưa ở Hải Phòng. XQuang đồng đạo diễn với Hoàng Nam, quay và dựng.",
+      "credit": [
+        [
+          "Nghệ sĩ",
+          "Shartnuss, ICY Famou$"
+        ],
+        [
+          "Đạo diễn",
+          "XQuang, Hoàng Nam"
+        ],
+        [
+          "DOP",
+          "Hoàng Nam"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Sản xuất",
+          "Denoise Production House"
+        ],
+        [
+          "Phát hành",
+          "SONY Entertainment"
+        ],
+        [
+          "Địa điểm",
+          "Hải Phòng"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Nghệ sĩ cần gì",
+          "Một MV về tình yêu để Shartnuss phát hành trên kênh YouTube của mình."
+        ],
+        [
+          "Điểm khó",
+          "Trời đổ mưa ngay hôm quay, ngoài kế hoạch, và chỉ có một buổi chiều."
+        ],
+        [
+          "Cách làm",
+          "Chuyển không khí của MV theo cơn mưa thay vì chờ tạnh. Cả ekip quay dưới mưa."
+        ],
+        [
+          "Thời gian",
+          "Quay trong một buổi chiều, giao MV sau 7–10 ngày."
+        ],
+        [
+          "Kết quả",
+          "Shartnuss khen MV đẹp, khán giả đón nhận vui vẻ."
+        ]
+      ]
+    },
+    "hen-em-o-le-duong": {
+      "ten": "Hẹn Em Ở Lễ Đường",
+      "loai": "MV",
+      "nam": 2025,
+      "youtube": "I0dLCjOc4Ho",
+      "anh": "assets/images/work-hen-em-o-le-duong.webp",
+      "vai_tro": "XQuang: quay, dựng, chỉnh màu, foley",
+      "ngay_dang": "2025-05-07T05:00:06-07:00",
+      "giay": 279,
+      "tom_tat": "MV của Shartnuss, đạo diễn Nguyễn Đức Anh. XQuang quay, dựng, chỉnh màu và làm foley. MV có 3 ngày quay.",
+      "credit": [
+        [
+          "Nghệ sĩ",
+          "Shartnuss"
+        ],
+        [
+          "Đạo diễn, biên kịch",
+          "Nguyễn Đức Anh"
+        ],
+        [
+          "DOP",
+          "Hoàng Nam"
+        ],
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Chỉnh màu",
+          "XQuang"
+        ],
+        [
+          "Foley",
+          "XQuang, Shartnuss"
+        ],
+        [
+          "Điều hành sản xuất",
+          "Denoise Production House"
+        ],
+        [
+          "Phát hành",
+          "DACI Entertainment"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Điểm khó",
+          "Lịch quay nhiều ngày trong khi nguồn lực hạn chế."
+        ],
+        [
+          "Cách làm",
+          "3 ngày quay, qua các bối cảnh Butabasor, Đồ Sơn, Han Wedding và Kapi House ở Hải Phòng. Ekip có đủ camera, ánh sáng, mỹ thuật, phục trang, hóa trang và diễn viên."
+        ],
+        [
+          "Thời gian",
+          "3 ngày quay, giao MV sau 7–10 ngày."
+        ],
+        [
+          "Kết quả",
+          "MV phát hành trên YouTube và được khán giả đón nhận. Với ekip, đây là một dự án rất thành công."
+        ]
+      ]
+    },
+    "tet-ve-hai-phong": {
+      "ten": "Tết Về Hải Phòng",
+      "loai": "MV",
+      "nam": 2026,
+      "youtube": "N5tc6fiYvao",
+      "anh": "assets/images/video/tet-ve-hai-phong.webp"
+    },
+    "to-vuong": {
+      "ten": "Tơ Vương — Shartnuss",
+      "loai": "MV",
+      "nam": 2026,
+      "youtube": "3XlDbWAh5tw",
+      "anh": "assets/images/video/to-vuong.webp",
+      "vai_tro": "XQuang: đạo diễn, quay, dựng"
+    },
+    "hon-len-tai": {
+      "ten": "Hôn Lên Tai — Rollin",
+      "loai": "MV",
+      "nam": 2026,
+      "youtube": "KbqMmgzfn3k",
+      "anh": "assets/images/video/hon-len-tai.webp",
+      "vai_tro": "XQuang: đạo diễn, DOP, quay, dựng, chỉnh màu"
+    },
+    "24-7": {
+      "ten": "24/7 — Rollin",
+      "loai": "MV",
+      "nam": 2025,
+      "youtube": "EISzpJFpmKo",
+      "anh": "assets/images/video/rollin-247.webp",
+      "vai_tro": "XQuang: quay, dựng, chỉnh màu"
+    },
+    "geely": {
+      "ten": "Geely tại Aeon Mall Hải Phòng",
+      "loai": "Sự kiện",
+      "nam": 2026,
+      "youtube": "wBRtBuuf0pQ",
+      "anh": "assets/images/video/geely.webp"
+    },
+    "pre-party": {
+      "ten": "Pre-party Kollektive Kulture",
+      "loai": "Sự kiện",
+      "nam": 2025,
+      "youtube": "UGRDqKvG0Zg",
+      "anh": "assets/images/video/kollektive-party.webp"
+    },
+    "osoko": {
+      "ten": "Osoko Band — Lễ hội bia Bỉ",
+      "loai": "Sự kiện",
+      "nam": 2024,
+      "youtube": "pj7VXkYgdWs",
+      "anh": "assets/images/video/osoko.webp"
+    },
+    "mot-dem": {
+      "ten": "Một đêm em không say — Thịnh Suy và Vũ Thanh Vân",
+      "loai": "Sự kiện",
+      "nam": 2023,
+      "youtube": "1vYLIDD4dbc",
+      "anh": "assets/images/video/mot-dem.webp"
+    },
+    "mdrt": {
+      "ten": "Ngày hội MDRT Hạ Long — Phú Hưng Life",
+      "loai": "Sự kiện",
+      "nam": 2023,
+      "youtube": "4DRIbmS0ryk",
+      "anh": "assets/images/video/mdrt.webp"
+    },
+    "somewhere-between-the-sea-and-the-sunset": {
+      "ten": "Somewhere Between The Sea And The Sunset",
+      "loai": "Phim cá nhân",
+      "nam": 2026,
+      "youtube": "Vv86c2cxzPI",
+      "anh": "assets/images/work-somewhere-between-sea-sunset.webp",
+      "vai_tro": "XQuang: quay phim, dựng phim, chỉnh màu",
+      "ngay_dang": "2026-05-17T20:26:19-07:00",
+      "giay": 71,
+      "tom_tat": "Phim cá nhân quay trong một buổi chiều tháng 5 ở bãi Chút Chít, Cát Bà. XQuang quay, dựng và chỉnh màu.",
+      "credit": [
+        [
+          "Quay phim",
+          "XQuang"
+        ],
+        [
+          "Dựng phim",
+          "XQuang"
+        ],
+        [
+          "Chỉnh màu",
+          "XQuang"
+        ],
+        [
+          "Chụp ảnh",
+          "Mộng Thoan"
+        ],
+        [
+          "Địa điểm",
+          "Bãi Chút Chít, Cát Bà, Hải Phòng"
+        ]
+      ],
+      "ho_so": [
+        [
+          "Vì sao có phim này",
+          "Nhiếp ảnh gia Mộng Thoan ở Hải Phòng rủ XQuang ra Cát Bà cùng làm một dự án cá nhân: một người chụp, một người quay."
+        ],
+        [
+          "Phim nói gì",
+          "Hai cô gái nước ngoài bên bờ biển. Phim đi theo dòng cảm xúc, không kể một câu chuyện cụ thể."
+        ],
+        [
+          "Điểm khó",
+          "3 giờ chiều tháng 5, nắng rất gắt và không có nhiều thời gian. XQuang vừa quay vừa trao đổi với diễn viên bằng tiếng Anh."
+        ],
+        [
+          "Cách làm",
+          "Dùng filter ND và chọn góc để nắng hắt vào viền nhân vật. Dựng trong khoảng 3 ngày."
+        ],
+        [
+          "Điều XQuang ưng nhất",
+          "Màu của phim."
+        ]
+      ]
+    },
+    "tiec-thu-trang": {
+      "ten": "Tiệc cưới Thu Trang — Việt Hùng",
+      "loai": "Cưới",
+      "nam": 2026,
+      "youtube": "f51k3vYCCBU",
+      "anh": "assets/images/video/cuoi-thu-trang-viet-hung.webp"
+    },
+    "hoi-thu-trang": {
+      "ten": "Ăn hỏi Thu Trang — Việt Hùng",
+      "loai": "Cưới",
+      "nam": 2026,
+      "youtube": "i22jPDgah24",
+      "anh": "assets/images/video/an-hoi-thu-trang-viet-hung.webp"
+    },
+    "hoi-hai-binh": {
+      "ten": "Ăn hỏi Hải Bình — Đình Tình",
+      "loai": "Cưới",
+      "nam": 2026,
+      "youtube": "M6OjSnYVC0M",
+      "anh": "assets/images/video/cuoi-hai-binh-dinh-tinh.webp"
+    },
+    "hoi-phuong-thao": {
+      "ten": "Ăn hỏi Phương Thảo — Việt Tiến",
+      "loai": "Cưới",
+      "nam": 2026,
+      "youtube": "m53Vx4myL1o",
+      "anh": "assets/images/video/an-hoi-phuong-thao-viet-tien.webp"
+    },
+    "tiec-quoc-tai": {
+      "ten": "Tiệc cưới Quốc Tài — Hải Yến",
+      "loai": "Cưới",
+      "nam": 2026,
+      "youtube": "I5ZWxK0TkFQ",
+      "anh": "assets/images/video/cuoi-quoc-tai-hai-yen.webp"
+    },
+    "tram-anh": {
+      "ten": "Hậu trường chụp cưới Trâm Anh — Phúc Đạt",
+      "loai": "Cưới",
+      "nam": 2023,
+      "youtube": "t9AD5m9x-ME",
+      "anh": "assets/images/video/tram-anh.webp"
+    }
+  },
+  "gioi_thieu": {
+    "tieu_de": "XQuang là ai? Đạo diễn, quay phim tại Hải Phòng",
+    "mo_ta": "XQuang, tên thật Nguyễn Ích Minh Quang, là đạo diễn và quay phim tại Hải Phòng, làm nghề từ năm 2019, đồng sáng lập Denoise Production House.",
+    "mo_dau": "XQuang tên thật là Nguyễn Ích Minh Quang, đạo diễn và quay phim tại Hải Phòng, làm nghề từ năm 2019. XQuang cùng Denoise Production House làm TVC, phim doanh nghiệp, MV, sự kiện, phim cưới và video AI.",
+    "chuyen": [
+      [
+        "Bắt đầu từ ảnh",
+        "Năm 2019, XQuang làm việc tại Hải Phòng Computer: quay và chụp sản phẩm máy tính, làm nội dung về PC và laptop. Việc quay phim có trả tiền đầu tiên là quay và dựng video review PC ở đây."
+      ],
+      [
+        "Vì sao làm phim",
+        "XQuang mê phim từ nhỏ. Những khung hình điện ảnh là lý do chuyển từ chụp ảnh sang làm phim."
+      ],
+      [
+        "Denoise",
+        "XQuang, Hoàng Nam và Vũ Khánh lập Denoise và mở văn phòng tháng 6/2024. Tên này gợi đến việc giảm nhiễu trong hình ảnh và âm thanh."
+      ],
+      [
+        "Cách làm",
+        "XQuang dựng phim từ câu chuyện, để hình ảnh và âm thanh đưa cảm xúc. Màu được tính từ ánh sáng và cách phối màu ngay tại phim trường, không chờ đến hậu kỳ."
+      ]
+    ],
+    "ekip": [
+      [
+        "XQuang",
+        "Đạo diễn, quay, dựng"
+      ],
+      [
+        "Hoàng Nam",
+        "DOP, gaffer, food stylist, có lúc đạo diễn"
+      ],
+      [
+        "Vũ Khánh",
+        "Chụp và chỉnh ảnh, kế toán, hợp đồng"
+      ],
+      [
+        "Trần Hoàn",
+        "Dựng video, chụp ảnh hậu trường"
+      ],
+      [
+        "Vũ Phong",
+        "Dựng phim"
+      ]
+    ]
+  },
+  "xay_kenh": [
+    "XQuang và Denoise Production House nhận quay và dựng video xây kênh tại Hải Phòng.",
+    "Việc quay phim đầu tiên của XQuang, năm 2019, là quay và dựng video review PC, làm nội dung về PC và laptop tại Hải Phòng Computer."
+  ]
+}

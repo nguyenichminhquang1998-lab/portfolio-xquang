@@ -10,6 +10,13 @@ assets/images/*
 !assets/images/work-somewhere-between-sea-sunset.webp
 !assets/images/case-pullupinmymind.webp
 !assets/images/case-hen-em-o-le-duong.webp
+!assets/images/work-hen-em-o-le-duong.webp
+!assets/images/work-hon-len-tai.webp
+!assets/images/work-rollin-247.webp
+!assets/images/work-tet-ve-hai-phong.webp
+!assets/images/work-to-vuong.webp
+!assets/images/quy-trinh-poster.webp
+!assets/images/xquang-chan-dung.webp
 !assets/images/client-wavy.webp
 !assets/images/client-union-marina.webp
 !assets/images/client-lam-homestay.webp
@@ -18,10 +25,17 @@ assets/images/*
 !assets/images/bts-orpc-review.webp
 !assets/images/bts-orpc-team.webp
 !assets/images/bts-orpc-camera.webp
+!assets/images/og-image.jpg
+!assets/images/bts/
+!assets/images/ai/
+!assets/images/video/
+!assets/images/thumb/
 
 assets/video/*
 !assets/video/hero-desktop.mp4
 !assets/video/hero-mobile.mp4
+!assets/video/preview-*.mp4
+!assets/video/quy-trinh-*.mp4
 
 assets/logos/*
 !assets/logos/client-orpc.webp
@@ -30,10 +44,18 @@ assets/logos/*
 !assets/logos/client-wavy.webp
 !assets/logos/client-union-marina.svg
 !assets/logos/client-lam-homestay.webp
+!assets/logos/doi-tac/
 
 assets/fonts/*
 !assets/fonts/newsreader-variable.woff2
 !assets/fonts/OFL-Newsreader.txt
+!assets/fonts/be-vietnam-pro-*.woff2
+!assets/fonts/anton-*.woff2
+!assets/fonts/jetbrains-mono-*.woff2
+!assets/fonts/NGUON-FONT.txt
 
 # Netlify Functions (backend cho email xác nhận) — build cache local
 .netlify/
+
+# File làm video quy trình (Blender, khung thử)
+/.quy-trinh/

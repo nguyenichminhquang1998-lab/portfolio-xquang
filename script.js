@@ -66,6 +66,48 @@ if (heroVideo && !reducedMotion.matches) {
   }
 }
 
+const processVideo = document.querySelector("#process-video");
+
+if (processVideo) {
+  const soundButton = document.querySelector(".process-film__sound");
+  const loadProcessVideo = () => {
+    if (!processVideo.src) {
+      processVideo.src = window.matchMedia("(max-width: 767px)").matches
+        ? processVideo.dataset.mobileSrc
+        : processVideo.dataset.desktopSrc;
+    }
+  };
+
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    loadProcessVideo();
+    processVideo.loop = false;
+    processVideo.muted = false;
+    processVideo.controls = true;
+  } else {
+    soundButton.hidden = false;
+    soundButton.addEventListener("click", () => {
+      const turnOn = processVideo.muted;
+      processVideo.muted = !turnOn;
+      soundButton.textContent = turnOn ? "Tắt tiếng" : "Bật tiếng";
+      if (turnOn) {
+        processVideo.currentTime = 0;
+        processVideo.play().catch(() => {});
+      }
+    });
+
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        loadProcessVideo();
+        processVideo.play().catch(() => {
+          processVideo.controls = true;
+        });
+      } else {
+        processVideo.pause();
+      }
+    }, { threshold: 0.35 }).observe(processVideo);
+  }
+}
+
 document.querySelectorAll(".video-facade").forEach((facade) => {
   facade.addEventListener("click", () => {
     const videoId = facade.dataset.youtubeId;
@@ -84,78 +126,103 @@ document.querySelectorAll(".video-facade").forEach((facade) => {
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
+    player.facade = facade;
     player.append(iframe);
     facade.replaceWith(player);
     iframe.focus();
   });
 });
 
-const projectTypeSelect = document.querySelector("#project-type");
-const otherProjectTypeField = document.querySelector("#other-project-type-field");
-const otherProjectTypeInput = document.querySelector("#other-project-type");
+// Đóng một hạng mục ở trang More thì tắt luôn video đang phát bên trong.
+document.querySelectorAll(".more-group").forEach((group) => {
+  group.addEventListener("toggle", () => {
+    if (!group.open) {
+      group.querySelectorAll(".video-facade--player").forEach((player) => player.replaceWith(player.facade));
+    }
+  });
+});
 
-const updateOtherProjectType = (shouldFocus = false) => {
-  if (!projectTypeSelect || !otherProjectTypeField || !otherProjectTypeInput) {
-    return;
-  }
+const rail = document.querySelector(".production-rail");
 
-  const isOtherProjectType = projectTypeSelect.value === "khac";
-  otherProjectTypeField.hidden = !isOtherProjectType;
-  otherProjectTypeInput.disabled = !isOtherProjectType;
-  otherProjectTypeInput.required = isOtherProjectType;
+if (rail) {
+  const links = [...rail.querySelectorAll("a")];
+  const labels = links.map((link) => link.querySelector(".production-rail__label"));
+  const names = labels.map((label) => label.textContent);
+  const glyphs = "01/<>+-=#";
+  let decoding = 0;
 
-  if (!isOtherProjectType) {
-    otherProjectTypeInput.value = "";
-  } else if (shouldFocus) {
-    otherProjectTypeInput.focus();
-  }
-};
+  links.forEach((link, index) => link.setAttribute("aria-label", names[index]));
 
-if (projectTypeSelect) {
-  projectTypeSelect.addEventListener("change", () => updateOtherProjectType(true));
-  updateOtherProjectType();
-}
+  const setNear = (y) => links.forEach((link) => {
+    const box = link.getBoundingClientRect();
+    const distance = Math.abs(y - box.top - box.height / 2) / box.height;
+    link.style.setProperty("--near", Math.max(0, 1 - distance / 2.5).toFixed(3));
+  });
 
-const attachmentInput = document.querySelector("#attachment");
-const attachmentError = document.querySelector("#attachment-error");
-const documentLinkInput = document.querySelector("#document-link");
+  // Tên mục hiện dần từ ký tự ngẫu nhiên, bắt đầu từ mục gần con trỏ nhất.
+  const open = (from) => {
+    links.forEach((link, index) => link.style.setProperty("--step", Math.abs(index - from)));
 
-if (attachmentInput && attachmentError) {
-  const allowedExtensions = ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt"];
-  const maximumFileSize = 7 * 1024 * 1024;
-
-  attachmentInput.addEventListener("change", () => {
-    const [file] = attachmentInput.files;
-    attachmentInput.setCustomValidity("");
-    attachmentError.textContent = "";
-
-    if (!file) {
+    if (reducedMotion.matches) {
       return;
     }
 
-    const extension = file.name.split(".").pop()?.toLowerCase();
+    cancelAnimationFrame(decoding);
+    const start = performance.now();
+    const draw = (now) => {
+      let busy = false;
 
-    if (!extension || !allowedExtensions.includes(extension)) {
-      const message = "Chỉ nhận file PDF, Word, Excel, PowerPoint hoặc TXT.";
-      attachmentInput.setCustomValidity(message);
-      attachmentError.textContent = message;
+      labels.forEach((label, index) => {
+        const progress = Math.max(0, (now - start - Math.abs(index - from) * 45) / 480);
+        const shown = Math.floor(progress * names[index].length);
+        busy ||= progress < 1;
+        label.textContent = [...names[index]].map((letter, at) => (
+          at < shown || letter === " " ? letter : glyphs[Math.floor(Math.random() * glyphs.length)]
+        )).join("");
+      });
+
+      if (busy) {
+        decoding = requestAnimationFrame(draw);
+      }
+    };
+    decoding = requestAnimationFrame(draw);
+  };
+
+  rail.addEventListener("pointerenter", (event) => {
+    setNear(event.clientY);
+    open(Math.max(0, links.indexOf(event.target.closest?.("a") || document.elementFromPoint(event.clientX, event.clientY)?.closest("a"))));
+  });
+  rail.addEventListener("pointermove", (event) => setNear(event.clientY));
+  rail.addEventListener("pointerleave", () => links.forEach((link) => link.style.setProperty("--near", 0)));
+  rail.addEventListener("focusin", (event) => {
+    if (!event.target.matches(":focus-visible")) {
       return;
     }
-
-    if (file.size > maximumFileSize) {
-      const message = "File vượt quá 7 MB nên chưa được đính kèm. Vui lòng dùng ô “Link tài liệu dung lượng lớn” bên dưới.";
-      attachmentInput.value = "";
-      attachmentError.textContent = message;
+    const box = event.target.getBoundingClientRect();
+    setNear(box.top + box.height / 2);
+    if (!rail.contains(event.relatedTarget)) {
+      open(links.indexOf(event.target));
+    }
+  });
+  rail.addEventListener("focusout", (event) => {
+    if (!rail.contains(event.relatedTarget)) {
+      links.forEach((link) => link.style.setProperty("--near", 0));
     }
   });
 
-  if (documentLinkInput) {
-    documentLinkInput.addEventListener("input", () => {
-      if (documentLinkInput.value.trim()) {
-        attachmentError.textContent = "";
-      }
-    });
-  }
+  // Số của phần đang xem sáng màu vàng.
+  const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      links.forEach((link) => link.toggleAttribute("aria-current", link.hash === `#${entry.target.id}`));
+      rail.querySelector("[aria-current]")?.setAttribute("aria-current", "true");
+    }
+  }), { rootMargin: "-50% 0px -50% 0px" });
+  links.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) {
+      spy.observe(section);
+    }
+  });
 }
 
 const briefForm = document.querySelector(".brief-form");
@@ -174,6 +241,10 @@ if (briefForm && briefFormStatus && briefSuccess) {
 
     briefFormStatus.textContent = "";
 
+    // Trường email riêng để Netlify gửi được thư xác nhận cho khách.
+    const contact = briefForm.elements.contact.value.trim();
+    briefForm.elements.email.value = contact.includes("@") ? contact : "";
+
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = "Đang gửi...";
@@ -190,17 +261,101 @@ if (briefForm && briefFormStatus && briefSuccess) {
       }
 
       briefForm.reset();
-      updateOtherProjectType();
       briefForm.hidden = true;
       briefSuccess.hidden = false;
       briefSuccess.focus();
     } catch {
-      briefFormStatus.textContent = "Chưa gửi được brief. Vui lòng thử lại hoặc liên hệ trực tiếp với XQuang.";
+      briefFormStatus.textContent = "Chưa gửi được. Vui lòng thử lại hoặc nhắn Zalo cho XQuang.";
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = "Gửi brief";
+        submitButton.textContent = "Gửi lời nhắn";
       }
     }
   });
 }
+
+const filmStrip = document.querySelector("#film-strip");
+
+const screenStage = document.querySelector("#screen-stage");
+let screens = null;
+
+document.querySelectorAll("[data-strip]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const step = Number(button.dataset.strip);
+
+    if (screens) {
+      screens.go(screens.index() + step);
+      return;
+    }
+
+    filmStrip.scrollBy({
+      left: step * filmStrip.querySelector(".project-card").offsetWidth,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  });
+});
+
+// Màn hình cong 3D: chỉ tải khi khách cuộn gần tới; lỗi thì giữ dải phim thường.
+const supportsWebGL = () => {
+  try {
+    return Boolean(document.createElement("canvas").getContext("webgl2"));
+  } catch {
+    return false;
+  }
+};
+
+if (screenStage && !reducedMotion.matches && "IntersectionObserver" in window && supportsWebGL()) {
+  screenStage.classList.add("is-tall");
+
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) {
+      return;
+    }
+
+    observer.disconnect();
+    import("./screens.js")
+      .then((module) => module.start(screenStage))
+      .then((api) => {
+        screens = api;
+      })
+      .catch(() => screenStage.classList.remove("is-tall", "is-3d"));
+  }, { rootMargin: "1000px 0px" }).observe(screenStage);
+
+  document.querySelectorAll('.hero__works a').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const cards = [...screenStage.querySelectorAll(".project-card")];
+      const index = cards.indexOf(document.querySelector(link.hash));
+      const room = screenStage.offsetHeight - screenStage.firstElementChild.offsetHeight;
+      const header = document.querySelector(".site-header").offsetHeight;
+      const top = screenStage.getBoundingClientRect().top + window.scrollY - header;
+      window.scrollTo({ top: top + (room * index) / (cards.length - 1), behavior: "smooth" });
+    });
+  });
+}
+
+const logoToggle = document.querySelector(".logo-run__toggle");
+
+if (logoToggle) {
+  logoToggle.addEventListener("click", () => {
+    const paused = document.querySelector(".logo-run").classList.toggle("logo-run--paused");
+    logoToggle.setAttribute("aria-pressed", String(paused));
+    logoToggle.textContent = paused ? "Chạy tiếp" : "Dừng chạy";
+  });
+}
+
+const filterButtons = document.querySelectorAll("[data-filter]");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    let visible = 0;
+
+    document.querySelectorAll("[data-category]").forEach((card) => {
+      card.hidden = Boolean(button.dataset.filter) && card.dataset.category !== button.dataset.filter;
+      visible += card.hidden ? 0 : 1;
+    });
+    filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    document.querySelector("#filter-status").textContent = `Đang hiện ${visible} video`;
+  });
+});

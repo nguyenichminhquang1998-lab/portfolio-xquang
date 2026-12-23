@@ -1205,6 +1205,7 @@ input[type="file"]::file-selector-button {
 
 .hero__works a {
   flex: 0 0 36vw;
+  min-width: 0;
   font-size: 0.8125rem;
   line-height: 1.35;
 }

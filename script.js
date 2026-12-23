@@ -306,7 +306,10 @@ const supportsWebGL = () => {
 };
 
 if (screenStage && !reducedMotion.matches && "IntersectionObserver" in window && supportsWebGL()) {
-  screenStage.classList.add("is-tall");
+  // Chuột: cuộn trang để đổi phim. Tay: mỗi lần vuốt đổi đúng một phim.
+  const touchStage = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  screenStage.classList.add(touchStage ? "is-touch" : "is-tall");
+  document.documentElement.classList.toggle("has-touch-stage", touchStage);
 
   new IntersectionObserver((entries, observer) => {
     if (!entries.some((entry) => entry.isIntersecting)) {
@@ -319,7 +322,10 @@ if (screenStage && !reducedMotion.matches && "IntersectionObserver" in window &&
       .then((api) => {
         screens = api;
       })
-      .catch(() => screenStage.classList.remove("is-tall", "is-3d"));
+      .catch(() => {
+        screenStage.classList.remove("is-tall", "is-touch", "is-3d");
+        document.documentElement.classList.remove("has-touch-stage");
+      });
   }, { rootMargin: "1000px 0px" }).observe(screenStage);
 
   document.querySelectorAll('.hero__works a').forEach((link) => {
@@ -330,6 +336,7 @@ if (screenStage && !reducedMotion.matches && "IntersectionObserver" in window &&
       const room = screenStage.offsetHeight - screenStage.firstElementChild.offsetHeight;
       const header = document.querySelector(".site-header").offsetHeight;
       const top = screenStage.getBoundingClientRect().top + window.scrollY - header;
+      screenStage.dataset.index = index;
       window.scrollTo({ top: top + (room * index) / (cards.length - 1), behavior: "smooth" });
     });
   });

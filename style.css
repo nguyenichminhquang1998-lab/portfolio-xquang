@@ -281,15 +281,12 @@ article[id] {
   display: flex;
   order: 3;
   flex: 1 0 100%;
+  max-width: 28rem;
   align-items: center;
-  gap: 1rem 1.125rem;
-  font-size: 0.8125rem;
+  justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   text-transform: uppercase;
-}
-
-.site-nav .site-nav__extra {
-  display: none;
 }
 
 .site-nav a:hover,
@@ -314,6 +311,11 @@ article[id] {
 .header-cta {
   border-bottom: 1px solid currentColor;
   font-weight: 600;
+}
+
+/* 6 mục phải vừa một hàng trên điện thoại, kể cả máy rộng 320 px. */
+.site-nav a {
+  font-size: clamp(0.625rem, 3.05vw, 0.8125rem);
 }
 
 .production-rail {
@@ -1239,9 +1241,25 @@ input[type="file"]::file-selector-button {
   height: 600svh;
 }
 
+/* Màn hình cảm ứng: khung đứng yên, mỗi lần vuốt đổi một phim (screens.js).
+   Trang tự dừng ở khung này dù vuốt mạnh. */
+.has-touch-stage {
+  scroll-snap-type: y proximity;
+}
+
+.is-touch .screen-stage__view {
+  scroll-margin-top: 6.5rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
 .is-tall .screen-stage__view {
   position: sticky;
   top: 6.5rem;
+}
+
+.is-tall .screen-stage__view,
+.is-touch .screen-stage__view {
   display: grid;
   height: calc(100vh - 6.5rem);
   height: calc(100svh - 6.5rem);
@@ -1470,6 +1488,14 @@ fieldset.form-field {
 @media (min-width: 52rem) {
   .is-tall .screen-stage__view {
     top: 5rem;
+  }
+
+  .is-touch .screen-stage__view {
+    scroll-margin-top: 5rem;
+  }
+
+  .is-tall .screen-stage__view,
+  .is-touch .screen-stage__view {
     height: calc(100vh - 5rem);
     height: calc(100svh - 5rem);
   }
@@ -1553,13 +1579,10 @@ fieldset.form-field {
   }
 
   .site-nav {
+    max-width: none;
     order: 0;
     flex: none;
     gap: 2rem;
-  }
-
-  .site-nav .site-nav__extra {
-    display: inline-flex;
   }
 
   .hero {

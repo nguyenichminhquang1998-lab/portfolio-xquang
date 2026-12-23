@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, BufferAttribute, Color, DoubleSide, Group, LinearFilter, Mesh, MeshBasicMaterial,
-  PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace, TextureLoader, Vector3, VideoTexture, WebGLRenderer,
+  PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace, Texture, TextureLoader, Vector3, VideoTexture, WebGLRenderer,
 } from "./assets/vendor/three.module.min.js";
 
 const RADIUS = 10;
@@ -60,6 +60,7 @@ export const start = async (stage) => {
   const strip = stage.querySelector(".film-strip");
   const last = cards.length - 1;
   const header = document.querySelector(".site-header");
+  const touch = stage.classList.contains("is-touch");
   const canvas = document.createElement("canvas");
   canvas.className = "screen-stage__canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -73,7 +74,8 @@ export const start = async (stage) => {
   const back = curvedScreen(true);
 
   const screens = await Promise.all(cards.map(async (card) => {
-    const texture = await loader.loadAsync(card.querySelector("img").getAttribute("src"));
+    // Hụt một ảnh thì màn hình đó tối cho tới khi clip chạy, không tắt cả khung cong.
+    const texture = await loader.loadAsync(card.querySelector("img").getAttribute("src")).catch(() => new Texture());
     texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = 4;
     const hover = { value: 0 };
@@ -104,8 +106,8 @@ export const start = async (stage) => {
   let frame = 0;
 
   const room = () => stage.offsetHeight - view.offsetHeight;
-  const raw = () => Math.min(1, Math.max(0,
-    (header.offsetHeight - stage.getBoundingClientRect().top) / room())) * last;
+  const raw = () => (touch ? Number(stage.dataset.index || 0) : Math.min(1, Math.max(0,
+    (header.offsetHeight - stage.getBoundingClientRect().top) / room())) * last);
 
   // Dừng lại một nhịp ở mỗi màn hình để khách kịp xem.
   const target = () => {
@@ -255,12 +257,82 @@ export const start = async (stage) => {
     }
   }).observe(view);
 
-  return {
-    index: () => Math.round(raw()),
-    go: (index) => {
-      const next = Math.min(last, Math.max(0, index));
-      const top = stage.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
-      window.scrollTo({ top: top + (room() * next) / last, behavior: "smooth" });
-    },
+  const go = (index) => {
+    const next = Math.min(last, Math.max(0, index));
+
+    if (touch) {
+      stage.dataset.index = next;
+      return;
+    }
+
+    const top = stage.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+    window.scrollTo({ top: top + (room() * next) / last, behavior: "smooth" });
   };
+
+  // Vuốt dọc: cuộn xuống là phim sau, cuộn lên là phim trước. Quãng vuốt và tốc độ không
+  // tính. Ở phim đầu và phim cuối thì trả lại cho trang cuộn bình thường.
+  if (touch) {
+    let from = 0;
+    let state = "";
+
+    // Trang đang trôi theo đà mà chạm khung này thì dừng lại ở đây, không bay qua cả dải phim.
+    const root = document.documentElement;
+    const gap = () => view.getBoundingClientRect().top - header.offsetHeight;
+    let coasting = false;
+    let before = gap();
+    document.addEventListener("touchstart", () => { coasting = false; }, { passive: true });
+    document.addEventListener("touchend", () => { coasting = true; }, { passive: true });
+    document.addEventListener("click", () => { coasting = false; }, true);
+    window.addEventListener("scroll", () => {
+      const now = gap();
+
+      if (coasting && ((before > 0 && now <= 0 && raw() < last) || (before < 0 && now >= 0 && raw() > 0))) {
+        coasting = false;
+        root.style.overflow = "hidden";
+        window.scrollTo({ top: window.scrollY + now, behavior: "instant" });
+        requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflow = ""; }));
+      }
+
+      before = now;
+    }, { passive: true });
+
+    view.addEventListener("touchstart", (event) => {
+      from = event.touches[0].clientY;
+      state = event.touches.length === 1 ? "waiting" : "page";
+    }, { passive: true });
+
+    view.addEventListener("touchmove", (event) => {
+      if (state === "page") {
+        return;
+      }
+
+      const move = event.touches[0].clientY - from;
+      const step = move < 0 ? 1 : -1;
+
+      if (state === "waiting") {
+        const next = raw() + step;
+        const settled = Math.abs(gap()) < view.clientHeight * 0.12;
+
+        if (!move) {
+          return;
+        }
+
+        if (event.touches.length > 1 || !event.cancelable || next < 0 || next > last || !settled) {
+          state = "page";
+          return;
+        }
+
+        state = "swiping";
+      }
+
+      event.preventDefault();
+
+      if (state === "swiping" && Math.abs(move) > 32) {
+        state = "done";
+        go(raw() + step);
+      }
+    }, { passive: false });
+  }
+
+  return { index: () => Math.round(raw()), go };
 };
